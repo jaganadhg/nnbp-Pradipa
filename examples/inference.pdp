@@ -1,0 +1,16 @@
+# Texts 25-41: an absence, a difference and an inference.
+substance mountain, lake, fire, smoke
+universal mountainhood, lakeness, fireness, smokeness
+mountainhood in mountain by inherence
+lakeness in lake by inherence
+fireness in fire by inherence
+smokeness in smoke by inherence
+
+smoke in mountain by contact
+no fire in lake by contact
+mountain is not lake
+
+inference "fire on the mountain":
+    subject: mountain
+    probandum: fire by contact
+    reason: smoke by contact

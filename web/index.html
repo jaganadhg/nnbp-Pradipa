@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pradipa playground</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Pradipa</h1>
+    <label class="picker">Lesson <select id="lesson"></select></label>
+    <div class="switches">
+      <button id="script" type="button" aria-pressed="false">Sanskrit labels</button>
+      <button id="theme" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <p id="loading" class="notice">
+    Loading the compiler. If this message stays, open the page through a web server and not
+    straight from the file. The README shows how.
+  </p>
+
+  <main>
+    <section aria-labelledby="lesson-title" class="lesson">
+      <h2 id="lesson-title"></h2>
+      <p id="lesson-source" class="source"></p>
+      <div id="lesson-text"></div>
+      <h3>Try this</h3>
+      <p id="lesson-try"></p>
+      <details id="hint"><summary>Show a hint</summary><p id="lesson-hint"></p></details>
+      <div class="actions">
+        <button id="apply" type="button">Make this change</button>
+        <button id="reset" type="button">Reset lesson</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="sanskrit-title" class="sanskrit">
+      <h2 id="sanskrit-title">The Sanskrit text</h2>
+      <div id="lesson-sanskrit" lang="sa"></div>
+      <p id="lesson-note" class="source"></p>
+    </section>
+
+    <section aria-labelledby="code-title" class="code">
+      <h2 id="code-title"><label for="code">Code</label></h2>
+      <div class="editor">
+        <pre id="gutter" aria-hidden="true"></pre>
+        <div class="pane">
+          <div id="marks" aria-hidden="true"></div>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
+            aria-describedby="summary"></textarea>
+        </div>
+      </div>
+      <h2 id="messages-title">Messages</h2>
+      <p id="summary" aria-live="polite"></p>
+      <div id="messages" aria-labelledby="messages-title" role="region"></div>
+    </section>
+
+    <section aria-labelledby="picture-title" class="picture">
+      <h2 id="picture-title">Picture</h2>
+      <p id="stale" class="notice" hidden>This is the last picture that worked. Fix the problem to update it.</p>
+      <p id="caution" class="notice" hidden></p>
+      <div id="picture"></div>
+    </section>
+  </main>
+</body>
+</html>

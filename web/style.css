@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  --page: #f4f6f8; --panel: #ffffff; --ink: #18212b; --muted: #55616e; --line: #d3dae1;
+  --accent: #0b6e69; --accent-ink: #ffffff; --error: #a8261c; --hint: #7a5200;
+  --box: #e3f2f0; --error-soft: #fbe6e3; --hint-soft: #fbf0d4; --good: #1c6b3a;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #10161c; --panel: #18212a; --ink: #e8edf2; --muted: #a3b0bd; --line: #33404d;
+  --accent: #5cc8bf; --accent-ink: #08211f; --error: #ff9d92; --hint: #f0c36a;
+  --box: #1d3a3a; --error-soft: #43211f; --hint-soft: #3b3018; --good: #7fd49b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.55 system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+}
+header {
+  display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;
+  padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+h1 { margin: 0; font-size: 1.3rem; color: var(--accent); }
+h2 { margin: 0 0 8px; font-size: 1.05rem; }
+h3 { margin: 20px 0 4px; font-size: 1rem; }
+.picker { flex: 1 1 260px; display: flex; gap: 8px; align-items: center; min-width: 0; }
+.picker select { flex: 1; min-width: 0; max-width: 460px; }
+.switches, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button, select {
+  min-height: 40px; padding: 6px 14px; font: inherit; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"], #apply, .fix {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main {
+  display: grid; gap: 16px; padding: 16px 20px; align-items: start;
+  grid-template-columns: minmax(240px, 1fr) minmax(320px, 1.5fr) minmax(300px, 1.3fr);
+  grid-template-rows: auto 1fr; /* the Sanskrit sits right under the code, however tall the sides are */
+  grid-template-areas: "lesson code picture" "lesson sanskrit picture";
+}
+.lesson { grid-area: lesson; }
+.sanskrit { grid-area: sanskrit; }
+.code { grid-area: code; }
+.picture { grid-area: picture; }
+section { min-width: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.source { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+#lesson-sanskrit { font: 1.1rem/1.9 "Noto Serif Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", serif; overflow-wrap: anywhere; }
+#lesson-sanskrit p { margin: 0 0 10px; }
+#lesson-hint { margin: 0 0 12px; }
+.notice { margin: 12px 20px; color: var(--hint); }
+section .notice { margin: 0 0 12px; }
+.editor {
+  display: flex; height: 312px; margin-bottom: 16px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+#gutter, #code, #marks { margin: 0; padding: 12px 10px; font: 15px/1.6 ui-monospace, "Noto Sans Mono", monospace; }
+#gutter { overflow: hidden; text-align: right; color: var(--muted); border-right: 1px solid var(--line); user-select: none; }
+#gutter .error { color: var(--error); font-weight: 700; }
+#gutter .hint { color: var(--hint); font-weight: 700; }
+.pane { position: relative; flex: 1; min-width: 0; }
+#marks, #code { position: absolute; inset: 0; width: 100%; height: 100%; }
+#code { resize: none; border: 0; outline: 0; background: transparent; color: var(--ink); overflow: auto; }
+.editor:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+#marks { overflow: hidden; padding-bottom: 60px; color: transparent; white-space: pre; tab-size: 8; }
+.row { width: max-content; min-width: 100%; height: 1.6em; }
+.row.error { background: var(--error-soft); }
+.row.hint { background: var(--hint-soft); }
+.row mark {
+  color: transparent; background: none;
+  text-decoration: underline wavy var(--error) 2px; text-underline-offset: 3px;
+}
+.row.hint mark { text-decoration-color: var(--hint); }
+.row mark.gap { border-left: 3px solid var(--error); text-decoration: none; }
+#summary { margin: 0 0 10px; font-weight: 600; }
+#summary.good { color: var(--good); }
+#summary.good::before { content: "✓ "; }
+.message {
+  margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--line);
+  border-left: 4px solid var(--error); border-radius: 8px;
+}
+.message.hint { border-left-color: var(--hint); }
+.message h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.message code { font-family: ui-monospace, "Noto Sans Mono", monospace; }
+.message .line { color: var(--error); }
+.message.hint .line { color: var(--hint); }
+.message p { margin: 0 0 10px; }
+.message small { display: block; margin-top: 10px; color: var(--muted); }
+.sketch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.sketch b { padding: 4px 12px; background: var(--box); border: 2px solid var(--accent); border-radius: 6px; }
+.sketch span { color: var(--error); font-weight: 600; }
+.sketch span::before, .sketch span::after { content: ""; display: inline-block; width: 18px; margin: 0 6px; vertical-align: middle; border-top: 2px dashed var(--error); }
+.change { margin: 0 0 12px; font: 14px/1.6 ui-monospace, "Noto Sans Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.change del, .change ins { display: block; padding: 2px 10px; text-decoration: none; }
+.change del { background: var(--error-soft); }
+.change ins { background: var(--box); }
+.change del::before { content: "Now:       "; color: var(--muted); }
+.change ins::before { content: "Change to: "; color: var(--muted); }
+.change ins.added::before { content: "Add: "; }
+#picture.stale { opacity: 0.45; }
+figure { margin: 0 0 28px; }
+figure h3 { margin: 0 0 8px; }
+figcaption { margin-top: 8px; color: var(--muted); }
+.diagram { max-width: 100%; height: auto; }
+.diagram text { fill: var(--ink); font: 15px system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+.diagram .name { font-weight: 600; font-size: 17px; }
+.diagram .note { fill: var(--muted); font-size: 13px; }
+.diagram .box { fill: var(--box); stroke: var(--accent); stroke-width: 2; }
+.diagram .relation { stroke: var(--accent); stroke-width: 2; }
+.diagram .leader { stroke: var(--line); }
+.diagram.invalid .box, .diagram.invalid .relation { stroke: var(--error); stroke-dasharray: 6 5; }
+.diagram .relation.indirect { fill: none; stroke-dasharray: 2 5; stroke-linecap: round; }
+.diagram .role { font-size: 15px; }
+.diagram .property { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
+.diagram .delimitor { fill: var(--hint-soft); stroke: var(--hint); }
+.diagram .delimits { fill: none; stroke: var(--hint); stroke-width: 1.5; }
+.diagram .describes { stroke: var(--muted); stroke-width: 1.5; }
+.diagram .head { fill: var(--muted); }
+.diagram .lesser { opacity: 0.75; }
+details { margin-top: 12px; }
+summary { padding: 8px 0; color: var(--accent); cursor: pointer; }
+details .diagram { margin-top: 8px; }
+@media (max-width: 1100px) { main { grid-template: "lesson code" auto "lesson sanskrit" 1fr "picture picture" auto / 1fr 1.4fr; } }
+@media (max-width: 800px) { main { grid-template: "lesson" "sanskrit" "code" "picture" / minmax(0, 1fr); padding: 12px; } .sketch span::before, .sketch span::after { width: 8px; margin: 0 3px; } }
+
+/* The things of one collection (Text 52). */
+figure > div + div { margin-top: 1.5rem; }

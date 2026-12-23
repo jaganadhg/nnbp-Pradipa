@@ -1,0 +1,31 @@
+# Things and properties
+substance pot, man, stick, water
+universal potness, manhood, stickness
+indivisible potnessness
+unlocated ether
+
+# What resides where, and by which relation
+potness in pot by inherence
+potnessness in potness by self_linking
+manhood in man by inherence
+stickness in stick by inherence
+stick in man by contact
+water in pot
+
+# p. 32: potness is not mentioned, so it needs no qualifier
+cognition "a pot":
+    qualificand: pot
+    qualifier: potness
+    relation: inherence
+
+# p. 34
+cognition "a man with a stick":
+    qualificand: man as manhood
+    qualifier: stick as stickness
+    relation: contact
+
+# p. 33: potness is itself mentioned
+cognition "potness":
+    qualificand: potness
+    qualifier: potnessness
+    relation: self_linking
